@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SpeedCam — Traffic Speed Detector</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="ort.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1>🚗 SpeedCam</h1>
+    <span id="status" class="pill loading">Loading model…</span>
+  </div>
+  <div class="stats">
+    <span><b id="fps">–</b> fps</span>
+    <span><b id="count">0</b> measured</span>
+  </div>
+</header>
+
+<main>
+  <div class="stage" id="stage">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="overlay"></canvas>
+    <div id="tap-hint">Tap <b>Start camera</b>, point at a road,<br>then drag the blue lines onto it.</div>
+  </div>
+
+  <section class="controls">
+    <div class="row">
+      <button id="btn-start" class="primary" disabled>▶ Start camera</button>
+      <button id="btn-switch" disabled>🔄 Switch camera</button>
+    </div>
+    <div class="row cal">
+      <label>Distance between lines
+        <span class="unit"><input id="distance" type="number" min="1" max="500" step="0.5" value="15"> m</span>
+      </label>
+      <span class="lines-info">Line A <b id="lineA-pos">60%</b> · Line B <b id="lineB-pos">80%</b></span>
+    </div>
+    <p class="help">Hold the phone <b>still</b> (prop it up or use a tripod). Drag the blue lines so they cross a stretch of road whose real length you know, and type that length above. Speeds are only as accurate as that distance.</p>
+    <div class="row">
+      <button id="btn-csv">⬇ Download speeds (CSV)</button>
+      <button id="btn-clear">Clear log</button>
+    </div>
+  </section>
+
+  <section class="log-wrap">
+    <h2>Measured speeds</h2>
+    <ul id="log"><li class="empty">Nothing measured yet — cars crossing both blue lines will appear here.</li></ul>
+  </section>
+</main>
+
+<footer>
+  <p>YOLO11n runs entirely in your browser — video never leaves your phone. Works best with a fixed high-angle view of a road. A moving (dashcam) view does not work for this method.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
